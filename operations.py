@@ -4,6 +4,16 @@ from urllib.request import urlopen, Request
 from urllib.parse import quote
 from urllib.error import URLError
 import json
+import sys
+import os
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+
+    return os.path.join(base_path, relative_path)
 
 def country_finder(app, MAIN_FONT):
     app.withdraw()
@@ -19,7 +29,7 @@ def country_finder(app, MAIN_FONT):
     page_get_city.resizable(False,False)
     page_get_city.config(bg="#1B365D")
     page_get_city.title("Country Finder")
-    page_get_city.iconbitmap("Main_Icon.ico")
+    page_get_city.iconbitmap(resource_path("Main_Icon.ico"))
 
     labtitude = tk.Label(
     master=page_get_city,
@@ -140,7 +150,7 @@ def cities_status(app, MAIN_FONT):
     page_temp.resizable(False,False)
     page_temp.config(bg="#1B365D")
     page_temp.title("cities")
-    page_temp.iconbitmap("Main_Icon.ico")
+    page_temp.iconbitmap(resource_path("Main_Icon.ico"))
 
     ent = tk.Entry(
     master=page_temp,

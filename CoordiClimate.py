@@ -34,12 +34,19 @@ from models import *
 import tkinter as tk
 import json
 import ctypes
+import sys
 import os
 
-font_path = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "fonts",
-    "BebasNeue-Regular.ttf"
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+
+    return os.path.join(base_path, relative_path)
+
+font_path = resource_path(
+    os.path.join("fonts", "BebasNeue-Regular.ttf")
 )
 
 FR_PRIVATE = 0x10
@@ -82,7 +89,7 @@ app.geometry("600x700")
 app.resizable(False,False)
 app.config(bg="#1B365D")
 app.title("CoordiClimate")
-app.iconbitmap("Main_Icon.ico")
+app.iconbitmap(resource_path("Main_Icon.ico"))
 
 GUI(app, MAIN_FONT, country_finder, cities_status)
 
