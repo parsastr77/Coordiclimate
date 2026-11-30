@@ -134,6 +134,23 @@ def country_finder(app, MAIN_FONT):
     y=380,
     anchor="center"
     )
+    ent_get_lat.bind(
+        "<Return>",
+        lambda event: get_lat_long(
+            ent_get_lat,
+            ent_get_long,
+            lab_result_lat_long
+        )
+    )
+
+    ent_get_long.bind(
+        "<Return>",
+        lambda event: get_lat_long(
+            ent_get_lat,
+            ent_get_long,
+            lab_result_lat_long
+        )
+    )
 
 
 def cities_status(app, MAIN_FONT):
@@ -164,6 +181,10 @@ def cities_status(app, MAIN_FONT):
     relx=0.5,
     y=350,
     anchor="n"
+    )
+    ent.bind(
+    "<Return>",
+    lambda event: get_temp_city(ent, lab)
     )
 
     btn = tk.Button(
@@ -228,7 +249,6 @@ def get_temp_city(entr, labt, event=None):
     if not city:
         messagebox.showerror("Error", "Please enter a city or country! ")
         return
-
     try:
         encoded_city = quote(city)
         url1 = f"https://geocoding-api.open-meteo.com/v1/search?name={encoded_city}&count=1&language=en"
@@ -245,22 +265,22 @@ def get_temp_city(entr, labt, event=None):
             lat = location['latitude']
             long = location['longitude']
 
-        url2 = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={long}&current=temperature_2m,wind_speed_10m,weather_code&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m"        
-        req2 = Request(
-        url2,
-        headers={"User-Agent": "CoordiClimate/2.0"}
-        )
-        with urlopen(req2, timeout=10) as response2:
-            data2 = response2.read().decode("utf-8")
-            data2 = json.loads(data2)
-            current = data2["current"]
+            url2 = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={long}&current=temperature_2m,wind_speed_10m,weather_code&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m"        
+            req2 = Request(
+            url2,
+            headers={"User-Agent": "CoordiClimate/2.0"}
+            )
+            with urlopen(req2, timeout=10) as response2:
+                data2 = response2.read().decode("utf-8")
+                data2 = json.loads(data2)
+                current = data2["current"]
 
-        labt.config(
-            text=f"Temperature: {current['temperature_2m']} °C\n"
-            f"Wind speed: {current['wind_speed_10m']} km/h\n"
-            f"Latitude: {data2['latitude']}\n"
-            f"Longitude: {data2['longitude']}"
-        )
+            labt.config(
+                text=f"Temperature: {current['temperature_2m']} °C\n"
+                f"Wind speed: {current['wind_speed_10m']} km/h\n"
+                f"Latitude: {data2['latitude']}\n"
+                f"Longitude: {data2['longitude']}"
+            )
 
     except ValueError as e:
         if str(e) == "CityNotFound":
@@ -269,6 +289,7 @@ def get_temp_city(entr, labt, event=None):
             messagebox.showerror("Error", f"an error occured while sending request to thr server: {e}")
     except Exception as e:
         messagebox.showerror("Error", f"failed to connect to the server: {e}")
+    
 
 def get_lat_long(entlat, entlong, resulabel):
     if not entlat.get().strip() or not entlong.get().strip():

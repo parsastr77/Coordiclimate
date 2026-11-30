@@ -11,6 +11,7 @@ needs the font "Bebas Neue" to run CORRECTLY! but if you have already installed 
 do that🎉
 
 What's New in v2.7.1:
+- Created an exe file✅
 - Added an icon image✅
 - Organized code structure✅
 - Improved error handling and input validation✅
